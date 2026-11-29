@@ -8,6 +8,6 @@
   </head>
   <body>
     <h1>Student Web</h1>
-    <a href="students.jsp">student list</a>
+    <a href="http://localhost:8080/StudentWeb/students">student list</a>
   </body>
 </html>
