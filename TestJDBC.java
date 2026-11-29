@@ -1,21 +1,17 @@
-import java.sql.DriverManager;
-import java.sql.Statement;
-import java.sql.Connection;
-import java.sql.ResultSet;
-
-// JDBC 2
+import java.sql.*;
 
 public class TestJDBC {
     public static void main(String[] args) {
         try {
-            Connection con = DriverManager.getConnection("jdbc:postgresql://localhost:5432/isimm_lab2", "postgres",
-                    "khairi");
+            Connection con = DriverManager.getConnection("jdbc:postgresql://localhost:5432/isimm_lab2","postgres","khairi");
 
-            Statement st = con.createStatement();
-            ResultSet rs = st.executeQuery("select * from students");
+            PreparedStatement ps = con.prepareStatement("select * from students where section = ?");
+            ps.setString(1,"GL");
 
-            while (rs.next()) {
-                System.out.println(rs.getInt("id") + "\t" + rs.getString("name") + "\t" + rs.getDouble("grade"));
+            ResultSet rs = ps.executeQuery();
+
+            while(rs.next()){
+                System.out.println(rs.getInt("id")+"\t"+rs.getString("name")+"\t"+rs.getDouble("grade"));
             }
         } catch (Exception e) {
             e.printStackTrace();
